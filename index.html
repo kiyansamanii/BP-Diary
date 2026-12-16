@@ -3,78 +3,124 @@
 <head>
 <meta charset="utf-8">
 <title>دفترچه فشار خون</title>
-<meta name="claude:search" content="دفترچهٔ فارسی و ساده برای ثبت روزانهٔ فشار خون و ضربان قلب با یک دکمهٔ بزرگ. نوبت (قبل یا بعد از صبحانه و شام) را خودش تشخیص می‌دهد. تقویم شمسی آزاد برای ثبت دیروز و روزهای قبل، نمودار، میانگین، گزارش برای پزشک و پشتیبان دارد. ابزار ثبت است، نه تشخیص.">
+<meta name="claude:search" content="دفترچهٔ فارسی، زیبا و ساده برای ثبت روزانهٔ فشار خون و ضربان قلب با یک دکمهٔ بزرگ. نوبت را خودش تشخیص می‌دهد. تقویم شمسی آزاد، نمودارهای متحرک (روند، عقربه، میله‌ای، ضربان، دونات، تقویم رنگی)، گزارش برای پزشک و پشتیبان دارد. ابزار ثبت است، نه تشخیص.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef4f4;--card:#fff;--ink:#14323a;--mut:#546f74;--line:#d3e1e2;--pri:#17706e;--onpri:#fff;--sys:#b4304a;--dia:#2a65b0;--warn:#fff1d6;--warnink:#6b4300;--bad:#fde4e4;--badink:#7a1b1b;--soft:#e2f0ef;
+:root{--bg:#e9f4f3;--card:#fff;--ink:#12284a;--mut:#587080;--line:#d5e5e4;--pri:#0e9aa0;--pri2:#1d4e9e;--onpri:#fff;--sys:#d6405f;--dia:#2f6fd0;--soft:#e0f0ef;--warn:#fff1d6;--warnink:#6b4300;--bad:#fde4e4;--badink:#7a1b1b;--ok:#17a589;--mid:#f0b429;--hi:#ee7b30;--vh:#d6405f;--sh:0 6px 18px rgba(18,40,74,.09);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1f;--card:#172a2e;--ink:#e4f0f0;--mut:#9ab5b9;--line:#2a4247;--pri:#4fbab5;--onpri:#06201f;--sys:#ff7d96;--dia:#78a9ec;--warn:#3a2c0e;--warnink:#f6d594;--bad:#3d1717;--badink:#ffc4c4;--soft:#1f3a3d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1c1f;--card:#172a2e;--ink:#e4f0f0;--mut:#9ab5b9;--line:#2a4247;--pri:#4fbab5;--onpri:#06201f;--sys:#ff7d96;--dia:#78a9ec;--warn:#3a2c0e;--warnink:#f6d594;--bad:#3d1717;--badink:#ffc4c4;--soft:#1f3a3d;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a24;--card:#14293a;--ink:#e6f1f4;--mut:#8fb0bd;--line:#24425a;--pri:#3fd0d0;--pri2:#5c8de0;--onpri:#04222a;--sys:#ff7f98;--dia:#7fb0ff;--soft:#1b3a4e;--warn:#3a2c0e;--warnink:#f6d594;--bad:#3d1717;--badink:#ffc4c4;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a24;--card:#14293a;--ink:#e6f1f4;--mut:#8fb0bd;--line:#24425a;--pri:#3fd0d0;--pri2:#5c8de0;--onpri:#04222a;--sys:#ff7f98;--dia:#7fb0ff;--soft:#1b3a4e;--warn:#3a2c0e;--warnink:#f6d594;--bad:#3d1717;--badink:#ffc4c4;--sh:none;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Vazirmatn,Tahoma,"Segoe UI",sans-serif;padding-bottom:92px}
-.wrap{max-width:560px;margin:0 auto;padding:14px}
-h1{margin:0;font-size:1.5rem;font-weight:800}
-h2{margin:0 0 8px;font-size:1.25rem}
-.date{color:var(--mut);font-size:1rem}.date b{color:var(--ink);font-weight:600}
-.week{display:grid;grid-template-columns:30px repeat(7,1fr) 30px;gap:5px;margin:14px 0;align-items:stretch}
-.week button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:5px 0;font:inherit;font-size:.78rem;line-height:1.4;cursor:pointer;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Vazirmatn,Tahoma,"Segoe UI",sans-serif;padding-bottom:96px}
+svg text{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes seg{from{stroke-dasharray:0 100}}
+@keyframes nd{from{transform:rotate(-90deg)}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@keyframes ecg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.panel>*{animation:up .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 10px;color:#fff;background:linear-gradient(135deg,#0e9aa0,#1d4e9e);box-shadow:var(--sh);margin-bottom:10px}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4l5 9 10-1-4 9 9 5-9 5 4 9-10-1-5 9-5-9-10 1 4-9-9-5 9-5-4-9 10 1z' fill='none' stroke='%23fff' stroke-opacity='.17'/%3E%3C/svg%3E");animation:fade 1.5s}
+.hr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hi{font-size:1.45rem;font-weight:800;line-height:1.4}.hd{opacity:.92;font-size:.95rem}.hw{opacity:.8;font-size:.85rem}
+.hh{display:inline-block;color:#ffd0da;animation:beat 1.6s infinite}
+.ringw{position:relative;width:74px;height:74px;flex:none;text-align:center}
+.ringw svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ringw span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+.rb{fill:none;stroke:rgba(255,255,255,.25);stroke-width:6}.rf{fill:none;stroke:#ffd166;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--v));animation:ringIn 1.2s ease-out backwards}
+@keyframes ringIn{from{stroke-dashoffset:1}}
+.ecg{position:relative;display:block;width:100%;height:34px;margin-top:6px}
+.ecg polyline{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:.28 1;animation:ecg 3s linear infinite}
+.ecg .bg{stroke:rgba(255,255,255,.22);stroke-dasharray:none;animation:none}
+.week{display:grid;grid-template-columns:30px repeat(7,1fr) 30px;gap:5px;margin:12px 0 4px;align-items:stretch}
+.week button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:15px;padding:5px 0;font:inherit;font-size:.76rem;line-height:1.4;cursor:pointer;position:relative;transition:transform .2s,background .2s}
 .week button big{display:block;font-size:1.15rem;font-weight:800}
+.week button:active{transform:scale(.92)}
 .week button.today{border-color:var(--pri)}
-.week button.sel{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
-.week button.ar{font-size:1.6rem;padding:0;background:var(--soft)}
-.week button:disabled{opacity:.3}
-.tw{position:absolute;top:3px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--sys)}
-.week button.sel .tw{background:var(--onpri)}
-.big{display:flex;align-items:center;justify-content:center;width:200px;height:200px;margin:14px auto 6px;border:0;border-radius:50%;background:var(--pri);color:var(--onpri);font:800 1.9rem/1.3 inherit;font-family:inherit;box-shadow:0 0 0 10px var(--soft),0 8px 20px rgba(0,0,0,.18);cursor:pointer}
-.big:active{transform:scale(.97)}
-.sub{text-align:center;color:var(--mut);margin:10px 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
-.rowb{display:flex;justify-content:space-between;gap:8px;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0;cursor:pointer;text-align:right}
-.rowb span:last-child{color:var(--mut)}
-.rowb.ok span:last-child{color:var(--pri);font-weight:600}
-label{display:block;font-weight:600;margin-top:12px}
-.ex{font-size:.9rem;color:var(--mut);margin-bottom:4px;line-height:1.55}
-input,textarea{width:100%;font:inherit;font-size:1.4rem;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+.week button.sel{background:linear-gradient(160deg,var(--pri),var(--pri2));border-color:transparent;color:#fff;transform:translateY(-3px);box-shadow:var(--sh)}
+.week button.ar{font-size:1.6rem;padding:0;background:var(--soft)}.week button:disabled{opacity:.3}
+.tw{position:absolute;top:3px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--sys)}.sel .tw{background:#ffd166}
+.big{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:196px;height:196px;margin:22px auto 8px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fc5c9,var(--pri) 45%,var(--pri2));color:#fff;font:800 1.8rem/1.25 inherit;font-family:inherit;box-shadow:0 12px 28px rgba(14,154,160,.45);cursor:pointer;transition:transform .15s}
+.big::before,.big::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--pri);animation:ring 2.6s infinite ease-out}
+.big::after{animation-delay:1.3s}.big:active{transform:scale(.95)}
+.big svg{width:38px;height:38px;fill:#ffd0da;animation:beat 1.6s infinite;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);margin:12px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+h2{margin:0 0 8px;font-size:1.25rem}
+.rowb{display:flex;justify-content:space-between;gap:8px;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-right:5px solid var(--line);border-radius:14px;padding:11px 14px;margin:7px 0;cursor:pointer;text-align:right;box-shadow:var(--sh)}
+.rowb span:last-child{color:var(--mut)}.rowb.ok{border-right-color:var(--ok)}.rowb.ok span:last-child{color:var(--ink);font-weight:600}
+label{display:block;font-weight:600;margin-top:12px}.ex{font-size:.9rem;color:var(--mut);margin-bottom:4px;line-height:1.55}
+input,textarea{width:100%;font:inherit;font-size:1.4rem;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:center}
 textarea{font-size:1rem;text-align:right;min-height:80px}
 input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--pri);outline-offset:1px}
-.btn{display:block;width:100%;font:inherit;font-weight:600;font-size:1.15rem;padding:14px;border:0;border-radius:14px;background:var(--pri);color:var(--onpri);cursor:pointer;margin-top:12px}
-.btn.alt{background:var(--soft);color:var(--ink)}.btn.ghost{background:none;color:var(--mut)}
+.btn{display:block;width:100%;font:inherit;font-weight:600;font-size:1.15rem;padding:14px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;cursor:pointer;margin-top:12px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.alt{background:var(--soft);color:var(--ink)}.btn.ghost{background:none;color:var(--mut)}
 .sl{font-size:1.7rem;font-weight:800;text-align:center;margin:10px 0 4px;color:var(--pri)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chips button,.rg button{font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:3px 12px;cursor:pointer}
-.rg{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.rg button.on{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
-.msg{border-radius:14px;padding:10px 14px;margin:10px 0;font-size:.95rem}
-.msg.warn{background:var(--warn);color:var(--warnink)}.msg.bad{background:var(--bad);color:var(--badink)}
-nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{border:0;background:none;color:var(--mut);font:inherit;font-size:.95rem;padding:10px 0;border-radius:12px;cursor:pointer}
-nav button.on{background:var(--soft);color:var(--ink);font-weight:800}
+.chips button,.rg button{font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:3px 12px;cursor:pointer;transition:transform .15s}
+.chips button:active,.rg button:active{transform:scale(.92)}
+.rg{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.rg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.msg{border-radius:16px;padding:10px 14px;margin:10px 0;font-size:.95rem}.msg.warn{background:var(--warn);color:var(--warnink)}.msg.bad{background:var(--bad);color:var(--badink)}
+nav{position:fixed;inset:auto 10px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(18,40,74,.1);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;max-width:580px;margin:0 auto}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-size:.85rem;padding:6px 0;border-radius:16px;cursor:pointer;line-height:1.4;transition:background .25s}
+nav button i{display:block;font-style:normal;font-size:1.25rem}nav button.on{background:var(--soft);color:var(--ink);font-weight:800}nav button.on i{animation:flt 2s infinite}
 .panel{display:none}.panel.on{display:block}
-table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}
-th,td{border:1px solid var(--line);padding:5px 3px}th{background:var(--soft);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}th,td{border:1px solid var(--line);padding:5px 3px}th{background:var(--soft);font-weight:600}
 .scroll{overflow-x:auto}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.sum div{background:var(--soft);border-radius:12px;padding:8px 2px}.sum b{display:block;font-size:1.3rem}.sum span{font-size:.8rem;color:var(--mut)}
-svg{width:100%;height:auto;display:block}
-.gl{stroke:var(--line);stroke-width:1}.ref{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4}.ax{fill:var(--mut);font-size:9px}
-.leg{display:flex;gap:16px;justify-content:center;font-size:.9rem;margin-top:4px}
+.sum div{background:var(--soft);border-radius:14px;padding:8px 2px}.sum b{display:block;font-size:1.45rem}.sum span{font-size:.8rem;color:var(--mut)}
+svg.ch{width:100%;height:auto;display:block}
+.gl{stroke:var(--line);stroke-width:1}.ref{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;opacity:.7}.ax{fill:var(--mut);font-size:9px}.vl{fill:var(--ink);font-size:10px;font-weight:600}
+.dr{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:draw 1.6s ease-out backwards}
+.pt{transform-box:fill-box;transform-origin:center;animation:pop .45s backwards}
+.gr{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.9,.3,1.1) backwards}
+.nd{stroke:var(--ink);stroke-width:3;stroke-linecap:round;animation:nd 1.4s cubic-bezier(.3,1.4,.5,1) backwards;transform:rotate(var(--a))}
+.sg{animation:seg 1.1s ease-out backwards}
+.ar2{animation:fade 1.6s .6s backwards}
+.leg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;margin-top:4px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:5px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}
+.hm button{aspect-ratio:1;border:0;border-radius:10px;font:inherit;font-size:.75rem;color:#fff;background:var(--soft);cursor:pointer;animation:pop .4s backwards}
+.hm button.tdy{outline:3px solid var(--ink);outline-offset:1px}
+.ok2{width:84px;height:84px;display:block;margin:0 auto}.ok2 circle,.ok2 path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;animation:draw .8s ease-out backwards}.ok2 path{animation-delay:.5s}
 textarea.mono{font-size:.8rem;direction:ltr;text-align:left;min-height:110px}
 small{color:var(--mut)}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:20px;display:none;z-index:9;font-size:.95rem}
-@media print{nav,header,#toast,.noprint{display:none!important}.panel{display:none!important}#p-rep{display:block!important}body{background:#fff;color:#000;padding:0}:root{--bg:#fff;--card:#fff;--ink:#000;--line:#999;--soft:#eee;--mut:#333}.card{border:0}}
+body.xl{font-size:21px}
+.sos{display:flex;gap:8px;margin:12px 0}.sos a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:12px 6px;border-radius:16px;color:#fff;background:var(--vh);box-shadow:var(--sh);font-size:1rem;line-height:1.4}.sos a.b2{background:var(--pri2)}
+.mood{display:flex;justify-content:space-between;gap:4px}.mood button{flex:1;font-size:1.9rem;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:4px 0;cursor:pointer;transition:transform .2s}.mood button.on{border-color:var(--pri);transform:scale(1.12)}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px}.cnt button{width:54px;height:54px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:1.8rem;cursor:pointer}.cnt button:active{transform:scale(.9)}.cnt b{font-size:1.6rem}
+.cups{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}.cups i{width:26px;height:34px;border-radius:5px 5px 10px 10px;border:2px solid var(--dia);position:relative;overflow:hidden}.cups i::after{content:"";position:absolute;inset:auto 0 0;height:0;background:var(--dia);animation:fill .7s forwards}.cups i.f::after{height:100%}
+@keyframes fill{from{height:0}to{height:100%}}
+.bz{width:160px;height:160px;border-radius:50%;margin:12px auto;background:radial-gradient(circle at 35% 30%,#7fe0e0,var(--pri));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.1rem;transform:scale(.7);box-shadow:0 0 0 10px var(--soft)}
+.bz.go{animation:bz 14s ease-in-out infinite}
+@keyframes bz{0%{transform:scale(.7)}29%{transform:scale(1.15)}43%{transform:scale(1.15)}100%{transform:scale(.7)}}
+.tips{margin:0;padding-right:20px;font-size:.95rem}.tips li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important}}
+@media print{nav,header,#toast,.noprint{display:none!important}.panel{display:none!important}#p-rep{display:block!important}body{background:#fff;color:#000;padding:0}:root{--bg:#fff;--card:#fff;--ink:#000;--line:#999;--soft:#eee;--mut:#333}.card{border:0;box-shadow:none}.panel>*{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>دفترچه فشار خون</h1><div class="date" id="hd"></div></header>
+<header><div class="hero" id="hd"></div></header>
 <div id="p-day" class="panel on"></div>
 <div id="p-chart" class="panel"></div>
+<div id="p-life" class="panel"></div>
 <div id="p-rep" class="panel"></div>
 <div id="p-bak" class="panel"></div>
 </div>
-<nav><button data-t="day" class="on">ثبت</button><button data-t="chart">نمودار</button><button data-t="rep">گزارش</button><button data-t="bak">تنظیمات</button></nav>
+<nav><button data-t="day" class="on"><i>🩺</i>ثبت</button><button data-t="chart"><i>📊</i>نمودار</button><button data-t="life"><i>🌿</i>زندگی</button><button data-t="rep"><i>📄</i>گزارش</button><button data-t="bak"><i>⚙️</i>تنظیمات</button></nav>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -84,12 +130,12 @@ const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const D=s=>new Date(s+'T12:00:00');
 const F=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SL=['قبل از صبحانه','بعد از صبحانه','قبل از شام','بعد از شام'],DT=['07:30','08:30','18:30','21:30'];
+const SL=['قبل از صبحانه','بعد از صبحانه','قبل از شام','بعد از شام'],SS=['قبل صبحانه','بعد صبحانه','قبل شام','بعد شام'],DT=['07:30','08:30','18:30','21:30'];
 const K='bp-diary-v1';
 let S={start:null,recs:{},notes:{},name:''},tab='day',sel=null,off=0,rng='wk',w=null,lastT=iso(new Date());
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-const TD=()=>iso(new Date());
+const TD=()=>iso(new Date()),NM=()=>S.name||'فاطمه';
 const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 if(!S.start){S.start=TD();save()}
 const free=d=>[0,1,2,3].filter(k=>!S.recs[d+'|'+k]);
@@ -103,28 +149,33 @@ function rdays(){if(rng==='wk')return Array.from({length:7},(_,i)=>add(S.start,i
 function all(ds){const o=[];ds.forEach((dt,di)=>{for(let k=0;k<4;k++){const r=S.recs[dt+'|'+k];if(r)o.push(Object.assign({dt,di,k},r))}});return o}
 const avg=(a,f)=>a.length?Math.round(a.reduce((x,y)=>x+f(y),0)/a.length):null;
 const val=v=>v==null?'—':fa(v);
+const num=v=>v==null?'—':'<span data-n="'+v+'">'+fa(v)+'</span>';
 const RN={wk:'هفتهٔ پزشک','7':'۷ روز اخیر','30':'۳۰ روز اخیر'};
+const CAT=['var(--ok)','var(--mid)','var(--hi)','var(--vh)'],CN=['معمول (زیر ۱۳۰/۸۵)','کمی بالا','بالا (۱۴۰/۹۰ و بیشتر)','خیلی بالا (۱۸۰/۱۲۰)'];
+const cat=r=>r.s>=180||r.d>=120?3:r.s>=140||r.d>=90?2:r.s>=130||r.d>=85?1:0;
 function render(){
  const T=TD();if(!sel)sel=T;
- const ti=Array.from({length:7},(_,i)=>add(S.start,i)).indexOf(T);
- $('#hd').innerHTML='امروز <b>'+F({weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'</b>'+(ti>=0?' · روز '+fa(ti+1)+' از ۷ هفتهٔ پزشک':'');
- $('#p-day').innerHTML=dayPanel(T);$('#p-chart').innerHTML=chartPanel();$('#p-rep').innerHTML=repPanel();$('#p-bak').innerHTML=bakPanel();
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));
+ const ti=Array.from({length:7},(_,i)=>add(S.start,i)).indexOf(T),hr=new Date().getHours(),n=4-free(sel).length;
+ const g=hr<5?'شب بخیر':hr<12?'صبح بخیر':hr<16?'ظهر بخیر':hr<20?'عصر بخیر':'شب بخیر';
+ $('#hd').innerHTML='<div class="hr"><div><div class="hi">'+g+' '+esc(NM())+' جان <span class="hh">♥</span></div><div class="hd">'+F({weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'</div><div class="hw">'+(ti>=0?'روز '+fa(ti+1)+' از ۷ هفتهٔ پزشک':'ثبت روزانه ادامه دارد')+'</div></div><div class="ringw"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="26"/><circle class="rf" cx="32" cy="32" r="26" pathLength="1" style="--v:'+n/4+'"/></svg><span>'+fa(n)+'/۴</span></div></div><svg class="ecg" viewBox="0 0 300 34" preserveAspectRatio="none"><polyline class="bg" pathLength="1" points="0,20 300,20"/><polyline pathLength="1" points="0,20 70,20 80,20 87,6 95,32 103,0 111,24 119,20 190,20 200,20 207,8 215,30 223,3 231,23 239,20 300,20"/></svg>';
+ clearInterval(bzI);document.body.classList.toggle('xl',!!S.big);$('#p-day').innerHTML=dayPanel(T);$('#p-chart').innerHTML=chartPanel();$('#p-life').innerHTML=lifePanel();$('#p-rep').innerHTML=repPanel();$('#p-bak').innerHTML=bakPanel();
+ document.querySelectorAll('.panel').forEach(p=>{p.classList.toggle('on',p.id==='p-'+tab);[...p.children].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,12)))});
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ cu();
 }
+function cu(){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1000);e.textContent=fa(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)})}
 function dayPanel(T){
  if(w)return wiz();
  const wk=Array.from({length:7},(_,i)=>add(S.start,i)),end=add(T,-off*7);
  let h='<div class="week"><button class="ar" onclick="go(1)" aria-label="روزهای قبل">›</button>';
- for(let i=6;i>=0;i--){const d=add(end,-i),c=7-free(d).length-3;const n=4-free(d).length;
+ for(let i=6;i>=0;i--){const d=add(end,-i),n=4-free(d).length;
   h+='<button class="'+(d===T?'today ':'')+(d===sel?'sel':'')+'" onclick="pick(\''+d+'\')" aria-label="'+F({weekday:'long',day:'numeric',month:'long'}).format(D(d))+'">'+(wk.includes(d)?'<i class="tw"></i>':'')+F({weekday:'short'}).format(D(d))+'<big>'+F({day:'numeric'}).format(D(d))+'</big>'+fa(n)+'/۴</button>'}
- h+='<button class="ar" onclick="go(-1)" aria-label="روزهای بعد"'+(off?'':' disabled')+'>‹</button></div><small>نقطهٔ قرمز: روزهای هفتهٔ پزشک · عدد پایین: نوبت‌های ثبت‌شده</small>';
+ h+='<button class="ar" onclick="go(-1)" aria-label="روزهای بعد"'+(off?'':' disabled')+'>‹</button></div><small>نقطهٔ قرمز: روزهای هفتهٔ پزشک</small>';
  const keys=Object.keys(S.recs).sort(),last=keys.length?S.recs[keys[keys.length-1]]:null;
  if(last&&(last.s>=180||last.d>=120))h+='<div class="msg bad"><b>آخرین عدد ۱۸۰/۱۲۰ یا بالاتر بود.</b> یک دقیقه استراحت کنید و دوباره اندازه بگیرید. اگر ادامه داشت، فوراً کمک پزشکی بگیرید.</div>';
- const rec=all(Array.from({length:7},(_,i)=>add(T,i-6)));
- if(rec.filter(r=>r.d>90).length>=2)h+='<div class="msg warn">در هفتهٔ اخیر چند بار فشار پایین بالاتر از ۹۰ ثبت شده. طبق توصیه، اگر هنوز نگفته‌اید، همان روز به پزشک خبر بدهید.</div>';
+ if(all(Array.from({length:7},(_,i)=>add(T,i-6))).filter(r=>r.d>90).length>=2)h+='<div class="msg warn">در هفتهٔ اخیر چند بار فشار پایین بالاتر از ۹۰ ثبت شده. طبق توصیه، اگر هنوز نگفته‌اید، همان روز به پزشک خبر بدهید.</div>';
  const nf=free(sel).length;
- h+='<button class="big" onclick="startW()">ثبت<br>فشار</button><div class="sub">'+(sel===T?'':'برای '+dl(sel)+' · ')+(nf?fa(4-nf)+' از ۴ نوبت ثبت شده':'هر چهار نوبت ثبت شده ✓')+'</div>';
+ h+=sosBar();h+='<button class="big" onclick="startW()"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>ثبت فشار</button><div class="sub">'+(sel===T?'':'برای '+dl(sel)+' · ')+(nf?fa(4-nf)+' از ۴ نوبت ثبت شده':'هر چهار نوبت ثبت شده ✓')+'</div>';
  for(let k=0;k<4;k++){const r=S.recs[sel+'|'+k];h+='<button class="rowb'+(r?' ok':'')+'" onclick="openSlot('+k+')"><span>'+SL[k]+'</span><span>'+(r?fa(r.s)+'/'+fa(r.d)+' · ضربان '+fa(r.h):'ثبت نشده')+'</span></button>'}
  h+='<div class="card"><label for="nt" style="margin:0">حال‌وهوا یا علائم این روز</label><div class="chips">'+['سردرد','سرگیجه','تپش قلب','استرس','خواب بد'].map(c=>'<button onclick="addc(\''+c+'\')">'+c+'</button>').join('')+'</div><textarea id="nt">'+esc(S.notes[sel])+'</textarea><button class="btn alt" onclick="svn()">ذخیرهٔ توضیحات</button></div>';
  return h+'<div class="msg warn">با درد قفسهٔ سینه، تنگی نفس، ضعف یا بی‌حسی، اختلال دید یا گفتار فوراً با اورژانس ۱۱۵ تماس بگیرید.</div>';
@@ -148,8 +199,8 @@ function wiz(){
   +'<label for="wt">ساعت اندازه‌گیری</label><input id="wt" type="time" value="'+t+'">'
   +'<button class="btn" onclick="wsave()">ذخیره</button>'+(r?'<button class="btn alt" onclick="wdel()">حذف این ثبت</button>':'')+'<button class="btn ghost" onclick="cancel()">برگشت</button></div>'}
  const r2=w.r,bad=r2.s>=180||r2.d>=120,hi=r2.s>=140||r2.d>=90;
- return '<div class="card" style="text-align:center"><div style="font-size:3rem;color:var(--pri)">✓</div><h2>ثبت شد</h2><div>'+SL[k]+'</div><div class="sl" style="font-size:2.2rem">'+fa(r2.s)+' / '+fa(r2.d)+'</div><div>ضربان '+fa(r2.h)+'</div></div>'
- +(bad?'<div class="msg bad"><b>این عدد خیلی بالاست.</b> یک دقیقه آرام بنشینید و دوباره اندازه بگیرید. اگر هنوز بالا بود، فوراً کمک پزشکی بگیرید.</div>':hi?'<div class="msg warn">عدد کمی بالاست. چند دقیقه آرام بنشینید؛ اگر خواستید، یک بار دیگر اندازه بگیرید.</div>':'')
+ return '<div class="card" style="text-align:center"><svg class="ok2" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg><h2 style="margin-top:6px">ثبت شد، دستت درد نکند</h2><div>'+SL[k]+'</div><div class="sl" style="font-size:2.3rem">'+fa(r2.s)+' / '+fa(r2.d)+'</div><div>ضربان '+fa(r2.h)+'</div></div>'
+ +(bad?'<div class="msg bad"><b>این عدد خیلی بالاست.</b><ol style="margin:6px 0;padding-right:20px"><li>بنشینید و یک دقیقه آرام نفس بکشید.</li><li>دوباره اندازه بگیرید.</li><li>اگر هنوز بالا بود، یا درد قفسهٔ سینه، تنگی نفس، ضعف، بی‌حسی یا اختلال دید و گفتار دارید، همین حالا تماس بگیرید.</li></ol></div>'+sosBar():hi?'<div class="msg warn">عدد کمی بالاست. چند دقیقه آرام بنشینید؛ اگر خواستید، یک بار دیگر اندازه بگیرید.</div>':'')
  +'<button class="btn" onclick="cancel()">تمام</button>';
 }
 function wsave(){
@@ -162,29 +213,60 @@ function addc(c){const v=(S.notes[sel]||'').trim();S.notes[sel]=v?v+'، '+c:c;sa
 function svn(){const v=$('#nt').value.trim();if(v)S.notes[sel]=v;else delete S.notes[sel];save();toast('ذخیره شد')}
 function rangeBar(){return '<div class="rg noprint">'+Object.keys(RN).map(k=>'<button class="'+(rng===k?'on':'')+'" onclick="setR(\''+k+'\')">'+RN[k]+'</button>').join('')+'</div>'}
 function setR(k){rng=k;render()}
+/* ---------- charts ---------- */
+const W=340,L=30,R=8;
+const grid=(y,vs)=>vs.map(v=>'<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(L-4)+'" y="'+(y(v)+3)+'" text-anchor="end">'+fa(v)+'</text>').join('');
+function arc(cx,cy,r,t1,t2,c){const p=t=>[cx+r*Math.cos(Math.PI*(1-t)),cy-r*Math.sin(Math.PI*(1-t))];const a=p(t1),b=p(t2);return '<path d="M'+a+' A'+r+' '+r+' 0 0 1 '+b+'" fill="none" stroke="'+c+'" stroke-width="13"/>'}
+function gauge(v,mn,mx,zs,lab){
+ const t=Math.min(1,Math.max(0,(v-mn)/(mx-mn))),f=x=>(x-mn)/(mx-mn);let g='';
+ zs.forEach(([a,b,c])=>g+=arc(60,62,46,f(a),f(b),c));
+ return '<div style="text-align:center"><svg class="ch" viewBox="0 0 120 80"><g class="ar2">'+g+'</g><g transform="translate(60 62)"><line class="nd" x1="0" y1="0" x2="0" y2="-36" style="--a:'+(t*180-90)+'deg"/><circle r="5" fill="var(--ink)"/></g></svg><b style="font-size:1.5rem">'+num(v)+'</b><div class="ex" style="margin:0">'+lab+'</div></div>'}
 function chartPanel(){
- const ds=rdays(),W=340,H=220,L=30,R=8,Tp=10,B=24,n=ds.length*4,o=all(ds);
- let h=rangeBar();
- if(!o.length)return h+'<div class="card">در این بازه هنوز اندازه‌گیری ثبت نشده.</div>';
- const x=i=>L+(W-L-R)*(i+.5)/n,y=v=>Tp+(H-Tp-B)*(1-(Math.min(190,Math.max(60,v))-60)/130),cw=(W-L-R)/n;
- let g='';
- [60,80,100,120,140,160,180].forEach(v=>g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(L-4)+'" y="'+(y(v)+3)+'" text-anchor="end">'+fa(v)+'</text>');
- g+='<line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(140)+'" y2="'+y(140)+'"/><line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(90)+'" y2="'+y(90)+'"/>';
- ds.forEach((d,i)=>{if(ds.length<=7||i%5===0||i===ds.length-1)g+='<text class="ax" x="'+x(i*4+1.5)+'" y="'+(H-8)+'" text-anchor="middle">'+F({day:'numeric',month:ds.length<=7?undefined:'numeric'}).format(D(d))+'</text>';if(i&&ds.length<=7)g+='<line class="gl" x1="'+(x(i*4)-cw/2)+'" x2="'+(x(i*4)-cw/2)+'" y1="'+Tp+'" y2="'+(H-B)+'"/>'});
- const rr=ds.length<=7?3.4:1.8;
+ const ds=rdays(),n=ds.length,o=all(ds);let h=rangeBar();
+ if(!o.length)return h+'<div class="card">در این بازه هنوز اندازه‌گیری ثبت نشده. با دکمهٔ «ثبت فشار» شروع کنید.</div>';
+ const H=220,Tp=10,B=24,x=i=>L+(W-L-R)*(i+.5)/(n*4),cw=(W-L-R)/(n*4),y=v=>Tp+(H-Tp-B)*(1-(Math.min(190,Math.max(60,v))-60)/130);
+ const dayLab=i=>(n<=7||i%5===0||i===n-1)?'<text class="ax" x="'+x(i*4+1.5)+'" y="'+(H-8)+'" text-anchor="middle">'+F({day:'numeric',month:n<=7?undefined:'numeric'}).format(D(ds[i]))+'</text>':'';
+ /* 1 line */
+ let g=grid(y,[60,80,100,120,140,160,180])+'<line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(140)+'" y2="'+y(140)+'"/><line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(90)+'" y2="'+y(90)+'"/>';
+ ds.forEach((d,i)=>{g+=dayLab(i);if(i&&n<=7)g+='<line class="gl" x1="'+(x(i*4)-cw/2)+'" x2="'+(x(i*4)-cw/2)+'" y1="'+Tp+'" y2="'+(H-B)+'"/>'});
  [['s','var(--sys)'],['d','var(--dia)']].forEach(([key,c])=>{const pts=o.map(r=>[x(r.di*4+r.k),y(r[key])]);
-  g+='<polyline fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';pts.forEach(p=>g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+rr+'" fill="'+c+'"/>')});
- h+='<div class="card"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار فشار خون">'+g+'</svg><div class="leg"><span><i style="background:var(--sys)"></i>بالا</span><span><i style="background:var(--dia)"></i>پایین</span></div><small>خط‌چین‌ها: ۱۴۰ و ۹۰</small></div>';
- h+='<div class="card"><div class="sum"><div><b style="color:var(--sys)">'+val(avg(o,r=>r.s))+'</b><span>میانگین بالا</span></div><div><b style="color:var(--dia)">'+val(avg(o,r=>r.d))+'</b><span>میانگین پایین</span></div><div><b>'+val(avg(o,r=>r.h))+'</b><span>میانگین ضربان</span></div></div><table style="margin-top:12px"><tr><th>نوبت</th><th>میانگین</th><th>تعداد</th></tr>';
- for(let k=0;k<4;k++){const a=o.filter(r=>r.k===k);h+='<tr><td>'+SL[k]+'</td><td>'+(a.length?fa(avg(a,r=>r.s))+'/'+fa(avg(a,r=>r.d)):'—')+'</td><td>'+fa(a.length)+'</td></tr>'}
- h+='</table>';
+  g+='<polyline class="dr" pathLength="1" stroke="'+c+'" stroke-width="2.4" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';pts.forEach((p,i)=>g+='<circle class="pt" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(n<=7?3.6:2)+'" fill="'+c+'" style="animation-delay:'+(600+i*40)+'ms"/>')});
+ h+='<div class="card"><h3>روند فشار بالا و پایین</h3><svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار روند فشار">'+g+'</svg><div class="leg"><span><i style="background:var(--sys)"></i>بالا</span><span><i style="background:var(--dia)"></i>پایین</span></div><small>خط‌چین‌ها: ۱۴۰ و ۹۰</small></div>';
+ /* 2 numbers + gauges */
+ const as=avg(o,r=>r.s),ad=avg(o,r=>r.d),ah=avg(o,r=>r.h);
+ h+='<div class="card"><div class="sum"><div><b style="color:var(--sys)">'+num(as)+'</b><span>میانگین بالا</span></div><div><b style="color:var(--dia)">'+num(ad)+'</b><span>میانگین پایین</span></div><div><b>'+num(ah)+'</b><span>میانگین ضربان</span></div></div></div>';
+ h+='<div class="card"><h3>عقربهٔ فشار (میانگین)</h3><div class="two">'+gauge(as,90,190,[[90,130,'var(--ok)'],[130,140,'var(--mid)'],[140,160,'var(--hi)'],[160,190,'var(--vh)']],'بالا')+gauge(ad,50,120,[[50,85,'var(--ok)'],[85,90,'var(--mid)'],[90,100,'var(--hi)'],[100,120,'var(--vh)']],'پایین')+'</div><small>عقربه روی سبز یعنی در محدودهٔ معمول است.</small></div>';
+ /* 3 slot bars */
+ {const H2=190,Bt=36,T2=20,bs=H2-Bt,yy=v=>T2+(bs-T2)*(1-(v-40)/150),gw=(W-16)/4;let s2='';
+  for(let k=0;k<4;k++){const a=o.filter(r=>r.k===k),cx=8+gw*(k+.5);s2+='<text class="ax" x="'+cx+'" y="'+(H2-18)+'" text-anchor="middle" style="font-size:10px">'+SS[k]+'</text>';
+   if(!a.length)continue;[[avg(a,r=>r.s),'var(--sys)',-13],[avg(a,r=>r.d),'var(--dia)',13]].forEach(([v,c,dx])=>{s2+='<rect class="gr" x="'+(cx+dx-11)+'" y="'+yy(v)+'" width="22" height="'+(bs-yy(v))+'" rx="6" fill="'+c+'" style="animation-delay:'+(k*120)+'ms"/><text class="vl" x="'+(cx+dx)+'" y="'+(yy(v)-4)+'" text-anchor="middle">'+fa(v)+'</text>'})}
+  h+='<div class="card"><h3>میانگین در هر نوبت</h3><svg class="ch" viewBox="0 0 '+W+' '+H2+'"><line class="gl" x1="8" x2="'+(W-8)+'" y1="'+bs+'" y2="'+bs+'"/>'+s2+'</svg><small>کدام وقت روز فشار بالاتر است؟</small></div>'}
+ /* 4 daily range */
+ {let r2='';const bw=Math.min(18,(W-L-R)/n*.6);r2+=grid(y,[60,90,120,140,180])+'<line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(140)+'" y2="'+y(140)+'"/><line class="ref" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(90)+'" y2="'+y(90)+'"/>';
+  const xd=i=>L+(W-L-R)*(i+.5)/n;
+  ds.forEach((d,i)=>{const a=o.filter(r=>r.di===i);if(n<=7||i%5===0||i===n-1)r2+='<text class="ax" x="'+xd(i)+'" y="'+(H-8)+'" text-anchor="middle">'+F({day:'numeric'}).format(D(d))+'</text>';if(!a.length)return;const s=avg(a,r=>r.s),dd=avg(a,r=>r.d);
+   r2+='<rect class="gr" x="'+(xd(i)-bw/2)+'" y="'+y(s)+'" width="'+bw+'" height="'+Math.max(4,y(dd)-y(s))+'" rx="'+bw/2+'" fill="url(#rg)" style="animation-delay:'+(i*50)+'ms"/>'});
+  h+='<div class="card"><h3>محدودهٔ فشار هر روز</h3><svg class="ch" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sys)"/><stop offset="1" stop-color="var(--dia)"/></linearGradient></defs>'+r2+'</svg><small>سر هر ستون، میانگین بالا و ته آن، میانگین پایین همان روز است.</small></div>'}
+ /* 5 pulse */
+ {const hs=o.map(r=>r.h),mn=Math.min(...hs)-8,mx=Math.max(...hs,mn+30)+8,H3=170,yp=v=>Tp+(H3-Tp-B)*(1-(v-mn)/(mx-mn)),pts=o.map(r=>[x(r.di*4+r.k),yp(r.h)]);
+  let p3='<text class="ax" x="'+(L-4)+'" y="'+(yp(mx)+3)+'" text-anchor="end">'+fa(Math.round(mx))+'</text><text class="ax" x="'+(L-4)+'" y="'+(yp(mn)+3)+'" text-anchor="end">'+fa(Math.round(mn))+'</text>';
+  ds.forEach((d,i)=>p3+=dayLab(i).replace(/y="\d+"/,'y="'+(H3-8)+'"'));
+  p3+='<path class="ar2" d="M'+pts[0][0]+','+(H3-B)+' L'+pts.map(p=>p.join(',')).join(' L')+' L'+pts[pts.length-1][0]+','+(H3-B)+'Z" fill="url(#ag)"/><polyline class="dr" pathLength="1" stroke="var(--pri)" stroke-width="2.4" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';pts.forEach((p,i)=>p3+='<circle class="pt" cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--pri)" style="animation-delay:'+(600+i*40)+'ms"/>');
+  h+='<div class="card"><h3>ضربان قلب</h3><svg class="ch" viewBox="0 0 '+W+' '+H3+'"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pri)" stop-opacity=".4"/><stop offset="1" stop-color="var(--pri)" stop-opacity="0"/></linearGradient></defs>'+p3+'</svg></div>'}
+ /* 6 donut */
+ {const c=[0,0,0,0];o.forEach(r=>c[cat(r)]++);let cum=0,sg='';c.forEach((v,i)=>{if(!v)return;const p=v/o.length*100;sg+='<circle class="sg" cx="50" cy="50" r="38" fill="none" stroke="'+CAT[i]+'" stroke-width="15" pathLength="100" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-cum)+'" style="animation-delay:'+(i*150)+'ms"/>';cum+=p});
+  h+='<div class="card"><h3>وضعیت اندازه‌گیری‌ها</h3><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" style="width:150px;flex:none"><g transform="rotate(-90 50 50)">'+sg+'</g><text x="50" y="54" text-anchor="middle" style="font-size:20px;font-weight:800;fill:var(--ink)">'+fa(o.length)+'</text></svg><div style="font-size:.9rem">'+c.map((v,i)=>'<div><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+CAT[i]+';margin-left:6px"></i>'+CN[i]+': <b>'+fa(v)+'</b></div>').join('')+'</div></div><small>فقط دسته‌بندی ساده برای نگاه سریع است، نه تشخیص.</small></div>'}
+ /* 7 heatmap */
+ {const T=TD();let c='';for(let i=34;i>=0;i--){const d=add(T,-i),a=all([d]);const s=avg(a,r=>r.s);
+   c+='<button class="'+(d===T?'tdy':'')+'" style="animation-delay:'+((34-i)*18)+'ms;'+(s!=null?'background:'+CAT[s>=160?3:s>=140?2:s>=130?1:0]:'')+'" onclick="sel=\''+d+'\';off='+Math.floor(i/7)+';tab=\'day\';render()">'+F({day:'numeric'}).format(D(d))+'</button>'}
+  h+='<div class="card"><h3>تقویم رنگی ۵ هفتهٔ اخیر</h3><div class="hm">'+c+'</div><div class="leg"><span><i style="background:var(--ok)"></i>معمول</span><span><i style="background:var(--mid)"></i>کمی بالا</span><span><i style="background:var(--hi)"></i>بالا</span><span><i style="background:var(--vh)"></i>خیلی بالا</span></div><small>رنگ هر روز از میانگین فشار بالای همان روز است. با زدن روی روز، به ثبت همان روز می‌روید.</small></div>'}
  if(o.length>=4){const m=Math.floor(o.length/2),a=o.slice(0,m),b=o.slice(m),t=v=>v>5?'بالاتر رفته':v<-5?'پایین‌تر آمده':'تقریباً ثابت بوده';
-  h+='<p style="margin:12px 0 0">نیمهٔ دوم بازه نسبت به نیمهٔ اول: فشار بالا '+t(avg(b,r=>r.s)-avg(a,r=>r.s))+'، فشار پایین '+t(avg(b,r=>r.d)-avg(a,r=>r.d))+'.</p>'}
- return h+'<small>این‌ها فقط آمار ثبت‌هاست، نه تشخیص پزشکی.</small></div>';
+  h+='<div class="card">نیمهٔ دوم بازه نسبت به نیمهٔ اول: فشار بالا '+t(avg(b,r=>r.s)-avg(a,r=>r.s))+'، فشار پایین '+t(avg(b,r=>r.d)-avg(a,r=>r.d))+'.<br><small>این‌ها فقط آمار ثبت‌هاست، نه تشخیص پزشکی.</small></div>'}
+ return h;
 }
 function repText(ds){
  const fd=d=>F({day:'numeric',month:'long',year:'numeric'}).format(D(d));
- let t='گزارش فشار خون'+(S.name?' – '+S.name:'')+'\nاز '+fd(ds[0])+' تا '+fd(ds[ds.length-1])+'\n(بالا/پایین، ضربان، ساعت)\n\n';
+ let t='گزارش فشار خون – '+NM()+'\nاز '+fd(ds[0])+' تا '+fd(ds[ds.length-1])+'\n(بالا/پایین، ضربان، ساعت)\n\n';
  ds.forEach(d=>{t+=F({weekday:'short',day:'numeric',month:'long'}).format(D(d))+'\n';
   for(let k=0;k<4;k++){const r=S.recs[d+'|'+k];t+='  '+SL[k]+': '+(r?fa(r.s)+'/'+fa(r.d)+'، ضربان '+fa(r.h)+'، ساعت '+fa(r.t):'ثبت نشده')+'\n'}
   if(S.notes[d])t+='  توضیحات: '+S.notes[d]+'\n'});
@@ -193,8 +275,7 @@ function repText(ds){
 }
 function repPanel(){
  const ds=rdays(),o=all(ds),fd=d=>F({day:'numeric',month:'long',year:'numeric'}).format(D(d));
- let h=rangeBar()+'<div class="card"><h2>گزارش برای پزشک</h2><label class="noprint" for="nm" style="margin:0">نام (اختیاری)</label><input class="noprint" id="nm" type="text" style="text-align:right;font-size:1rem;margin-bottom:8px" value="'+esc(S.name)+'" onchange="S.name=this.value;save();render()">';
- h+='<p style="margin:0 0 8px">'+fd(ds[0])+' تا '+fd(ds[ds.length-1])+(S.name?' · '+esc(S.name):'')+'</p><div class="scroll"><table><tr><th>روز</th>'+SL.map(s=>'<th>'+s+'</th>').join('')+'</tr>';
+ let h=rangeBar()+'<div class="card"><h2>گزارش فشار خون – '+esc(NM())+'</h2><p style="margin:0 0 8px">'+fd(ds[0])+' تا '+fd(ds[ds.length-1])+'</p><div class="scroll"><table><tr><th>روز</th>'+SL.map(s=>'<th>'+s+'</th>').join('')+'</tr>';
  ds.forEach(d=>{h+='<tr><td>'+F({weekday:'short'}).format(D(d))+'<br><small>'+F({day:'numeric',month:'short'}).format(D(d))+'</small></td>';
   for(let k=0;k<4;k++){const r=S.recs[d+'|'+k];h+='<td>'+(r?'<b>'+fa(r.s)+'/'+fa(r.d)+'</b><br><small>'+fa(r.h)+' · '+fa(r.t)+'</small>':'—')+'</td>'}
   h+='</tr>'+(S.notes[d]?'<tr><td colspan="5" style="text-align:right"><small>توضیحات: </small>'+esc(S.notes[d])+'</td></tr>':'')});
@@ -204,7 +285,8 @@ function repPanel(){
  return h+'<div class="card noprint"><textarea id="rt" readonly style="min-height:120px">'+esc(repText(ds))+'</textarea><button class="btn" onclick="cp(\'rt\')">کپی گزارش متنی</button><p><small>برای PDF: از منوی بالای همین صفحه «Export ← PDF» را بزنید؛ فقط گزارش چاپ می‌شود.</small></p></div>';
 }
 function bakPanel(){
- return '<div class="card"><h2>شروع هفتهٔ پزشک</h2><p style="margin:0 0 8px">اولین روزی که پزشک گفت اندازه‌گیری را شروع کنید. ثبت روزانه بعد از این هفته هم ادامه دارد.</p><input type="date" value="'+S.start+'" onchange="if(this.value){S.start=this.value;save();render()}"></div>'
+ return '<div class="card"><h2>اندازهٔ متن</h2><button class="btn alt" onclick="S.big=!S.big;save();render()">'+(S.big?'برگشت به متن عادی':'متن درشت‌تر')+'</button></div><div class="card"><h2>نام</h2><input type="text" style="text-align:right;font-size:1.1rem" placeholder="فاطمه" value="'+esc(S.name)+'" onchange="S.name=this.value.trim();save();render()"></div>'
+ +'<div class="card"><h2>شروع هفتهٔ پزشک</h2><p style="margin:0 0 8px">اولین روزی که پزشک گفت اندازه‌گیری را شروع کنید. ثبت روزانه بعد از این هفته هم ادامه دارد.</p><input type="date" value="'+S.start+'" onchange="if(this.value){S.start=this.value;save();render()}"></div>'
  +'<div class="card"><h2>نسخهٔ پشتیبان</h2><p>اطلاعات روی همین گوشی ذخیره می‌شود. گاهی متن زیر را کپی کنید و جای امنی نگه دارید.</p><textarea class="mono" id="bk" readonly>'+esc(JSON.stringify(S))+'</textarea><button class="btn" onclick="cp(\'bk\')">کپی پشتیبان</button></div>'
  +'<div class="card"><h2>بازیابی</h2><p>متن پشتیبان را اینجا بچسبانید.</p><textarea class="mono" id="rs"></textarea><button class="btn alt" onclick="rs()">بازیابی اطلاعات</button></div>';
 }
@@ -212,6 +294,29 @@ function cp(id){const e=$('#'+id);e.focus();e.select();let ok=false;try{ok=docum
  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(e.value).then(()=>toast('کپی شد'),()=>toast('متن را نگه دارید و کپی کنید'));return}
  toast(ok?'کپی شد':'متن را نگه دارید و کپی کنید')}
 function rs(){try{const o=JSON.parse($('#rs').value);if(!o||typeof o.recs!=='object'||!o.start)throw 0;S=Object.assign({start:null,recs:{},notes:{},name:''},o);save();sel=null;render();toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}}
+let bzI=0;
+const dg=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d+]/g,'');
+function sosBar(){const c=S.card||{},t=dg(c.ctel||'');return '<div class="sos"><a href="tel:115">🚑 اورژانس ۱۱۵</a>'+(t?'<a class="b2" href="tel:'+t+'">📞 '+esc(c.cname||'تماس با خانواده')+'</a>':'')+'</div>'}
+function lf(k,d,mx){S.life=S.life||{};const e=S.life[sel]=S.life[sel]||{};e[k]=Math.min(mx,Math.max(0,(e[k]||0)+d));save();render()}
+function ls(k,v){S.life=S.life||{};const e=S.life[sel]=S.life[sel]||{};e[k]=v;save();render()}
+function cd(k,v){S.card=S.card||{};S.card[k]=v.trim();save();render()}
+function bz(){const e=$('#bz');if(!e)return;if(e.classList.contains('go')){e.classList.remove('go');clearInterval(bzI);$('#bzt').textContent='آماده';$('#bzb').textContent='شروع';return}e.classList.add('go');$('#bzb').textContent='توقف';const t0=Date.now();clearInterval(bzI);bzI=setInterval(()=>{const s=((Date.now()-t0)/1000)%14;$('#bzt').textContent=s<4?'دم عمیق':s<6?'نگه دارید':'بازدم آرام'},300)}
+const ct=(t,k,v,u,st,mx)=>'<div class="card"><div class="cnt"><button onclick="lf(\''+k+'\','+(-st)+','+mx+')" aria-label="کم">−</button><div style="text-align:center">'+t+'<br><b>'+fa(v||0)+'</b> '+u+'</div><button onclick="lf(\''+k+'\','+st+','+mx+')" aria-label="زیاد">+</button></div>'+(k==='w'?'<div class="cups">'+Array.from({length:8},(_,i)=>'<i class="'+(i<(v||0)?'f':'')+'"></i>').join('')+'</div>':'')+'</div>';
+const inp=(k,l,t)=>'<label for="c_'+k+'">'+l+'</label><input id="c_'+k+'" type="text" inputmode="'+(t?'tel':'text')+'" style="text-align:right;font-size:1.1rem" value="'+esc((S.card||{})[k])+'" onchange="cd(\''+k+'\',this.value)">';
+const tax=(k,l)=>'<label for="c_'+k+'">'+l+'</label><textarea id="c_'+k+'" onchange="cd(\''+k+'\',this.value)">'+esc((S.card||{})[k])+'</textarea>';
+function lifePanel(){
+ const e=(S.life||{})[sel]||{},c=S.card||{},mo=['😫','😕','😐','🙂','😄'];
+ let h='<div class="card"><h3>🚨 کمک فوری</h3>'+sosBar()+'<small>درد قفسهٔ سینه، تنگی نفس، ضعف یا بی‌حسی، اختلال دید یا گفتار: همین حالا ۱۱۵.</small></div>';
+ h+='<div class="card" style="text-align:center"><h3>🌬️ تنفس آرام</h3><div class="bz" id="bz"><span id="bzt">آماده</span></div><small>۴ ثانیه دم، ۲ ثانیه نگه‌داشتن، ۸ ثانیه بازدم؛ حدود ۴ دور.</small><button class="btn alt" id="bzb" onclick="bz()">شروع</button></div>';
+ h+='<div class="card"><h3>حالت چطور است؟ ('+dl(sel)+')</h3><div class="mood">'+mo.map((x,i)=>'<button class="'+(e.m===i+1?'on':'')+'" onclick="ls(\'m\','+(i+1)+')" aria-label="حال '+fa(i+1)+' از ۵">'+x+'</button>').join('')+'</div></div>';
+ h+=ct('لیوان آب','w',e.w,'لیوان',1,12)+ct('پیاده‌روی','walk',e.walk,'دقیقه',5,180)+ct('خواب شب قبل','sleep',e.sleep,'ساعت',1,14);
+ const ds=Array.from({length:7},(_,i)=>add(TD(),i-6)),vs=ds.map(d=>((S.life||{})[d]||{}).walk||0),mx=Math.max(30,...vs);let g='';
+ ds.forEach((d,i)=>{const x=20+i*44,hh=vs[i]/mx*80;g+='<rect class="gr" x="'+x+'" y="'+(100-hh)+'" width="30" height="'+Math.max(hh,2)+'" rx="8" fill="var(--ok)" style="animation-delay:'+(i*80)+'ms"/><text class="vl" x="'+(x+15)+'" y="'+(94-hh)+'" text-anchor="middle">'+(vs[i]?fa(vs[i]):'')+'</text><text class="ax" x="'+(x+15)+'" y="116" text-anchor="middle">'+F({day:'numeric'}).format(D(d))+'</text>'});
+ h+='<div class="card"><h3>پیاده‌روی ۷ روز اخیر (دقیقه)</h3><svg class="ch" viewBox="0 0 340 124">'+g+'</svg></div>';
+ h+='<div class="card"><h3>نکته‌های اندازه‌گیری و زندگی روزمره</h3><ul class="tips"><li>قبل از اندازه‌گیری ۵ دقیقه بنشینید، پشت صاف و پا روی زمین.</li><li>نیم ساعت قبل، قهوه، چای، سیگار و ورزش سنگین نداشته باشید.</li><li>آب کافی، خواب منظم و کمی پیاده‌روی به آرامش کمک می‌کند.</li><li>هر تغییر در غذا، نمک یا دارو را با پزشک هماهنگ کنید.</li></ul></div>';
+ h+='<div class="card"><h3>🪪 کارت پزشکی</h3><small>فقط روی همین گوشی می‌ماند.</small>'+inp('doc','نام پزشک')+inp('dtel','تلفن پزشک',1)+inp('cname','تماس اضطراری (مثلاً نام فرزند)')+inp('ctel','شمارهٔ تماس اضطراری',1)+tax('meds','داروها و مکمل‌ها')+tax('alg','حساسیت‌ها')+(dg(c.dtel||'')?'<a class="btn alt" style="text-decoration:none;text-align:center" href="tel:'+dg(c.dtel)+'">📞 تماس با '+esc(c.doc||'پزشک')+'</a>':'')+'</div>';
+ return h;
+}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab!=='day')w=null;render();window.scrollTo(0,0)});
 function tick(){const t=TD();if(t!==lastT){lastT=t;sel=null;off=0;if(w&&w.step!=='val')w=null;render()}}
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
