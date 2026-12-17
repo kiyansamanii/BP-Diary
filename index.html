@@ -109,18 +109,43 @@ body.xl{font-size:21px}
 .tips{margin:0;padding-right:20px;font-size:.95rem}.tips li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important}}
 @media print{nav,header,#toast,.noprint{display:none!important}.panel{display:none!important}#p-rep{display:block!important}body{background:#fff;color:#000;padding:0}:root{--bg:#fff;--card:#fff;--ink:#000;--line:#999;--soft:#eee;--mut:#333}.card{border:0;box-shadow:none}.panel>*{animation:none}}
+body{padding-bottom:40px;background:radial-gradient(900px 420px at 85% -8%,rgba(14,154,160,.2),transparent),radial-gradient(700px 380px at 0 25%,rgba(29,78,158,.13),transparent),var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}.bar b{font-size:1.25rem;font-weight:800}
+#hb{width:50px;height:50px;border-radius:16px;border:0;background:var(--card);color:var(--ink);font-size:1.6rem;box-shadow:var(--sh);cursor:pointer;transition:transform .15s}#hb:active{transform:scale(.9)}
+#ov{position:fixed;inset:0;background:rgba(10,25,40,.45);z-index:15;display:none;animation:fade .3s}
+nav{inset:0 0 0 auto;width:min(84vw,330px);max-width:none;margin:0;border-radius:26px 0 0 26px;display:flex;flex-direction:column;gap:4px;padding:calc(24px + env(safe-area-inset-top,0px)) 12px 24px;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;z-index:20;overflow-y:auto}
+nav.open{transform:none;visibility:visible;box-shadow:-12px 0 32px rgba(0,0,0,.3)}
+nav button{display:flex;align-items:center;gap:12px;text-align:right;font-size:1.15rem;padding:13px 14px;width:100%}
+nav button i{display:inline;font-size:1.5rem}nav button.on i{animation:none}
+.hero::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12);left:-50px;top:-60px;animation:flt 7s infinite}
+.rowb .ic{font-style:normal;font-size:1.35rem;margin-left:8px}.rowb.ex{border-right-color:var(--dia)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.msg.ok{background:var(--soft);color:var(--ink)}
+.hl{font-size:1.4rem;font-weight:800;text-align:center;margin:4px 0 8px}
+.an{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--soft);margin:7px 0;font-size:.95rem;line-height:1.7;animation:up .5s backwards;animation-delay:calc(var(--j)*140ms + 200ms)}
+.an b.ar{font-size:1.4rem;line-height:1.3}.an.up{border-right:4px solid var(--hi)}.an.up b.ar{color:var(--hi)}.an.dn{border-right:4px solid var(--ok)}.an.dn b.ar{color:var(--ok)}.an.sm{border-right:4px solid var(--dia)}.an.sm b.ar{color:var(--dia)}
+.fl{position:absolute;bottom:0;font-size:1.3rem;opacity:0;animation:fly 2.4s ease-out forwards}
+@keyframes fly{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-230px) rotate(25deg);opacity:0}}
+.q{background:linear-gradient(135deg,var(--soft),var(--card))}.q #qt{font-size:1.3rem;font-weight:600;text-align:center;line-height:1.9;padding:8px 4px;animation:fade 1s}
+.gt{font-size:1.2rem;line-height:1.9;min-height:76px;display:flex;align-items:center;justify-content:center;animation:fade .8s}
+.away{animation:away 1.4s forwards}
+@keyframes away{to{transform:translateY(-80px) scale(.9);opacity:0;filter:blur(4px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="hero" id="hd"></div></header>
+<header><div class="bar"><button id="hb" onclick="menu(1)" aria-label="منو">☰</button><b id="tt">دفترچه فشار خون</b></div><div class="hero" id="hd"></div></header>
 <div id="p-day" class="panel on"></div>
 <div id="p-chart" class="panel"></div>
 <div id="p-life" class="panel"></div>
+<div id="p-jr" class="panel"></div>
+<div id="p-calm" class="panel"></div>
+<div id="p-card" class="panel"></div>
 <div id="p-rep" class="panel"></div>
 <div id="p-bak" class="panel"></div>
 </div>
-<nav><button data-t="day" class="on"><i>🩺</i>ثبت</button><button data-t="chart"><i>📊</i>نمودار</button><button data-t="life"><i>🌿</i>زندگی</button><button data-t="rep"><i>📄</i>گزارش</button><button data-t="bak"><i>⚙️</i>تنظیمات</button></nav>
+<div id="ov" onclick="menu(0)"></div><nav id="nv"><div style="font-weight:800;font-size:1.2rem;padding:4px 14px 10px">منو</div><button data-t="day" class="on"><i>🩺</i>ثبت فشار</button><button data-t="chart"><i>📊</i>نمودارها</button><button data-t="jr"><i>✍️</i>یادداشت روزانه</button><button data-t="calm"><i>🌸</i>آرامش من</button><button data-t="life"><i>🌿</i>زندگی روزمره</button><button data-t="card"><i>🪪</i>کارت پزشکی</button><button data-t="rep"><i>📄</i>گزارش برای پزشک</button><button data-t="bak"><i>⚙️</i>تنظیمات</button></nav>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -158,7 +183,7 @@ function render(){
  const ti=Array.from({length:7},(_,i)=>add(S.start,i)).indexOf(T),hr=new Date().getHours(),n=4-free(sel).length;
  const g=hr<5?'شب بخیر':hr<12?'صبح بخیر':hr<16?'ظهر بخیر':hr<20?'عصر بخیر':'شب بخیر';
  $('#hd').innerHTML='<div class="hr"><div><div class="hi">'+g+' '+esc(NM())+' جان <span class="hh">♥</span></div><div class="hd">'+F({weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'</div><div class="hw">'+(ti>=0?'روز '+fa(ti+1)+' از ۷ هفتهٔ پزشک':'ثبت روزانه ادامه دارد')+'</div></div><div class="ringw"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="26"/><circle class="rf" cx="32" cy="32" r="26" pathLength="1" style="--v:'+n/4+'"/></svg><span>'+fa(n)+'/۴</span></div></div><svg class="ecg" viewBox="0 0 300 34" preserveAspectRatio="none"><polyline class="bg" pathLength="1" points="0,20 300,20"/><polyline pathLength="1" points="0,20 70,20 80,20 87,6 95,32 103,0 111,24 119,20 190,20 200,20 207,8 215,30 223,3 231,23 239,20 300,20"/></svg>';
- clearInterval(bzI);document.body.classList.toggle('xl',!!S.big);$('#p-day').innerHTML=dayPanel(T);$('#p-chart').innerHTML=chartPanel();$('#p-life').innerHTML=lifePanel();$('#p-rep').innerHTML=repPanel();$('#p-bak').innerHTML=bakPanel();
+ clearInterval(bzI);document.body.classList.toggle('xl',!!S.big);$('#p-day').innerHTML=dayPanel(T);$('#p-chart').innerHTML=chartPanel();$('#p-life').innerHTML=lifePanel();$('#p-jr').innerHTML=jrPanel();$('#p-calm').innerHTML=calmPanel();$('#p-card').innerHTML=cardPanel();$('#tt').textContent=TT[tab]||'دفترچه فشار خون';$('#hd').style.display=tab==='day'?'':'none';$('#p-rep').innerHTML=repPanel();$('#p-bak').innerHTML=bakPanel();
  document.querySelectorAll('.panel').forEach(p=>{p.classList.toggle('on',p.id==='p-'+tab);[...p.children].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,12)))});
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  cu();
@@ -171,44 +196,20 @@ function dayPanel(T){
  for(let i=6;i>=0;i--){const d=add(end,-i),n=4-free(d).length;
   h+='<button class="'+(d===T?'today ':'')+(d===sel?'sel':'')+'" onclick="pick(\''+d+'\')" aria-label="'+F({weekday:'long',day:'numeric',month:'long'}).format(D(d))+'">'+(wk.includes(d)?'<i class="tw"></i>':'')+F({weekday:'short'}).format(D(d))+'<big>'+F({day:'numeric'}).format(D(d))+'</big>'+fa(n)+'/۴</button>'}
  h+='<button class="ar" onclick="go(-1)" aria-label="روزهای بعد"'+(off?'':' disabled')+'>‹</button></div><small>نقطهٔ قرمز: روزهای هفتهٔ پزشک</small>';
- const keys=Object.keys(S.recs).sort(),last=keys.length?S.recs[keys[keys.length-1]]:null;
+ const lr=rd().sort((a,b)=>b.ts-a.ts)[0],last=lr?{s:lr.s,d:lr.di}:null;
  if(last&&(last.s>=180||last.d>=120))h+='<div class="msg bad"><b>آخرین عدد ۱۸۰/۱۲۰ یا بالاتر بود.</b> یک دقیقه استراحت کنید و دوباره اندازه بگیرید. اگر ادامه داشت، فوراً کمک پزشکی بگیرید.</div>';
  if(all(Array.from({length:7},(_,i)=>add(T,i-6))).filter(r=>r.d>90).length>=2)h+='<div class="msg warn">در هفتهٔ اخیر چند بار فشار پایین بالاتر از ۹۰ ثبت شده. طبق توصیه، اگر هنوز نگفته‌اید، همان روز به پزشک خبر بدهید.</div>';
  const nf=free(sel).length;
- h+=sosBar();h+='<button class="big" onclick="startW()"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>ثبت فشار</button><div class="sub">'+(sel===T?'':'برای '+dl(sel)+' · ')+(nf?fa(4-nf)+' از ۴ نوبت ثبت شده':'هر چهار نوبت ثبت شده ✓')+'</div>';
- for(let k=0;k<4;k++){const r=S.recs[sel+'|'+k];h+='<button class="rowb'+(r?' ok':'')+'" onclick="openSlot('+k+')"><span>'+SL[k]+'</span><span>'+(r?fa(r.s)+'/'+fa(r.d)+' · ضربان '+fa(r.h):'ثبت نشده')+'</span></button>'}
- h+='<div class="card"><label for="nt" style="margin:0">حال‌وهوا یا علائم این روز</label><div class="chips">'+['سردرد','سرگیجه','تپش قلب','استرس','خواب بد'].map(c=>'<button onclick="addc(\''+c+'\')">'+c+'</button>').join('')+'</div><textarea id="nt">'+esc(S.notes[sel])+'</textarea><button class="btn alt" onclick="svn()">ذخیرهٔ توضیحات</button></div>';
- return h+'<div class="msg warn">با درد قفسهٔ سینه، تنگی نفس، ضعف یا بی‌حسی، اختلال دید یا گفتار فوراً با اورژانس ۱۱۵ تماس بگیرید.</div>';
+ h+='<button class="big" onclick="startW()"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>ثبت فشار</button><div class="sub">'+(sel===T?'':'برای '+dl(sel)+' · ')+(nf?fa(4-nf)+' از ۴ نوبت ثبت شده':'هر چهار نوبت ثبت شده ✓')+'</div>';
+ h+=rowsHTML();
+ return h;
 }
 function pick(d){sel=d;render()}
 function go(n){off=Math.max(0,off+n);sel=add(TD(),-off*7);render()}
-function startW(){const k=nextSlot(sel);if(k==null){toast('هر چهار نوبت ثبت شده؛ برای تغییر روی نوبت بزنید');return}w={step:'slot',k};render()}
 function openSlot(k){w={step:'val',k};render()}
 const setStep=s=>{w.step=s;render()},setK=k=>{w.k=k;w.step='val';render()},cancel=()=>{w=null;render()};
 const nx=(e,id,n)=>{if(e.value.length>=n)$('#'+id).focus()};
 function fld(id,t,ex,v,n,nid){return '<label for="'+id+'">'+t+'</label><div class="ex">'+ex+'</div><input id="'+id+'" type="number" inputmode="numeric" value="'+(v==null?'':v)+'"'+(nid?' oninput="nx(this,\''+nid+'\','+n+')"':'')+'>'}
-function wiz(){
- const k=w.k,r=S.recs[sel+'|'+k],T=TD();
- if(w.step==='slot'){const o=free(sel).filter(x=>x!==k);
-  return '<div class="card"><h2>'+dl(sel)+'؛ الان نوبت…</h2><div class="sl">'+SL[k]+'</div><button class="btn" onclick="setStep(\'val\')">بله، همین است</button>'+(o.length?'<p style="margin:16px 0 0">نوبت دیگری است؟</p>'+o.map(x=>'<button class="btn alt" onclick="setK('+x+')">'+SL[x]+'</button>').join(''):'')+'<button class="btn ghost" onclick="cancel()">انصراف</button></div>'}
- if(w.step==='val'){const t=r?r.t:(sel===T?nowT():DT[k]);
-  return '<div class="card"><h2>'+SL[k]+' · '+dl(sel)+'</h2>'
-  +fld('ws','فشار بالا (سیستولیک)','عدد بزرگ‌تر دستگاه؛ فشار خون هنگام تپش قلب.',r&&r.s,3,'wd')
-  +fld('wd','فشار پایین (دیاستولیک)','عدد کوچک‌تر دستگاه؛ فشار خون وقتی قلب بین دو تپش استراحت می‌کند.',r&&r.d,3,'wh')
-  +fld('wh','ضربان قلب','تعداد تپش قلب در یک دقیقه؛ معمولاً پایین صفحهٔ دستگاه.',r&&r.h)
-  +'<label for="wt">ساعت اندازه‌گیری</label><input id="wt" type="time" value="'+t+'">'
-  +'<button class="btn" onclick="wsave()">ذخیره</button>'+(r?'<button class="btn alt" onclick="wdel()">حذف این ثبت</button>':'')+'<button class="btn ghost" onclick="cancel()">برگشت</button></div>'}
- const r2=w.r,bad=r2.s>=180||r2.d>=120,hi=r2.s>=140||r2.d>=90;
- return '<div class="card" style="text-align:center"><svg class="ok2" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg><h2 style="margin-top:6px">ثبت شد، دستت درد نکند</h2><div>'+SL[k]+'</div><div class="sl" style="font-size:2.3rem">'+fa(r2.s)+' / '+fa(r2.d)+'</div><div>ضربان '+fa(r2.h)+'</div></div>'
- +(bad?'<div class="msg bad"><b>این عدد خیلی بالاست.</b><ol style="margin:6px 0;padding-right:20px"><li>بنشینید و یک دقیقه آرام نفس بکشید.</li><li>دوباره اندازه بگیرید.</li><li>اگر هنوز بالا بود، یا درد قفسهٔ سینه، تنگی نفس، ضعف، بی‌حسی یا اختلال دید و گفتار دارید، همین حالا تماس بگیرید.</li></ol></div>'+sosBar():hi?'<div class="msg warn">عدد کمی بالاست. چند دقیقه آرام بنشینید؛ اگر خواستید، یک بار دیگر اندازه بگیرید.</div>':'')
- +'<button class="btn" onclick="cancel()">تمام</button>';
-}
-function wsave(){
- const s=+$('#ws').value,d=+$('#wd').value,h=+$('#wh').value,t=$('#wt').value||nowT();
- if(!(s>=70&&s<=260&&d>=40&&d<=160&&h>=30&&h<=200)||s<=d){toast('عددها را دوباره بررسی کنید');return}
- S.recs[sel+'|'+w.k]={s,d,h,t};save();w.step='done';w.r={s,d,h};render();window.scrollTo(0,0);
-}
-function wdel(){twice('del','برای حذف، دوباره بزنید',()=>{delete S.recs[sel+'|'+w.k];save();w=null;render()})}
 function addc(c){const v=(S.notes[sel]||'').trim();S.notes[sel]=v?v+'، '+c:c;save();render()}
 function svn(){const v=$('#nt').value.trim();if(v)S.notes[sel]=v;else delete S.notes[sel];save();toast('ذخیره شد')}
 function rangeBar(){return '<div class="rg noprint">'+Object.keys(RN).map(k=>'<button class="'+(rng===k?'on':'')+'" onclick="setR(\''+k+'\')">'+RN[k]+'</button>').join('')+'</div>'}
@@ -270,7 +271,7 @@ function repText(ds){
  ds.forEach(d=>{t+=F({weekday:'short',day:'numeric',month:'long'}).format(D(d))+'\n';
   for(let k=0;k<4;k++){const r=S.recs[d+'|'+k];t+='  '+SL[k]+': '+(r?fa(r.s)+'/'+fa(r.d)+'، ضربان '+fa(r.h)+'، ساعت '+fa(r.t):'ثبت نشده')+'\n'}
   if(S.notes[d])t+='  توضیحات: '+S.notes[d]+'\n'});
- const o=all(ds);if(o.length)t+='\nمیانگین کل: '+fa(avg(o,r=>r.s))+'/'+fa(avg(o,r=>r.d))+'، ضربان '+fa(avg(o,r=>r.h))+'\nاین گزارش فقط ثبت اندازه‌گیری‌هاست و تشخیص پزشکی نیست.';
+ t+=exTxt(ds);const o=all(ds);if(o.length)t+='\nمیانگین کل: '+fa(avg(o,r=>r.s))+'/'+fa(avg(o,r=>r.d))+'، ضربان '+fa(avg(o,r=>r.h))+'\nاین گزارش فقط ثبت اندازه‌گیری‌هاست و تشخیص پزشکی نیست.';
  return t;
 }
 function repPanel(){
@@ -279,7 +280,7 @@ function repPanel(){
  ds.forEach(d=>{h+='<tr><td>'+F({weekday:'short'}).format(D(d))+'<br><small>'+F({day:'numeric',month:'short'}).format(D(d))+'</small></td>';
   for(let k=0;k<4;k++){const r=S.recs[d+'|'+k];h+='<td>'+(r?'<b>'+fa(r.s)+'/'+fa(r.d)+'</b><br><small>'+fa(r.h)+' · '+fa(r.t)+'</small>':'—')+'</td>'}
   h+='</tr>'+(S.notes[d]?'<tr><td colspan="5" style="text-align:right"><small>توضیحات: </small>'+esc(S.notes[d])+'</td></tr>':'')});
- h+='</table></div>';
+ h+='</table></div>'+exRep(ds);
  if(o.length)h+='<p><b>میانگین کل:</b> '+fa(avg(o,r=>r.s))+'/'+fa(avg(o,r=>r.d))+' · ضربان '+fa(avg(o,r=>r.h))+'</p>';
  h+='<small>این گزارش فقط ثبت اندازه‌گیری‌هاست و تشخیص پزشکی نیست.</small></div>';
  return h+'<div class="card noprint"><textarea id="rt" readonly style="min-height:120px">'+esc(repText(ds))+'</textarea><button class="btn" onclick="cp(\'rt\')">کپی گزارش متنی</button><p><small>برای PDF: از منوی بالای همین صفحه «Export ← PDF» را بزنید؛ فقط گزارش چاپ می‌شود.</small></p></div>';
@@ -304,20 +305,123 @@ function bz(){const e=$('#bz');if(!e)return;if(e.classList.contains('go')){e.cla
 const ct=(t,k,v,u,st,mx)=>'<div class="card"><div class="cnt"><button onclick="lf(\''+k+'\','+(-st)+','+mx+')" aria-label="کم">−</button><div style="text-align:center">'+t+'<br><b>'+fa(v||0)+'</b> '+u+'</div><button onclick="lf(\''+k+'\','+st+','+mx+')" aria-label="زیاد">+</button></div>'+(k==='w'?'<div class="cups">'+Array.from({length:8},(_,i)=>'<i class="'+(i<(v||0)?'f':'')+'"></i>').join('')+'</div>':'')+'</div>';
 const inp=(k,l,t)=>'<label for="c_'+k+'">'+l+'</label><input id="c_'+k+'" type="text" inputmode="'+(t?'tel':'text')+'" style="text-align:right;font-size:1.1rem" value="'+esc((S.card||{})[k])+'" onchange="cd(\''+k+'\',this.value)">';
 const tax=(k,l)=>'<label for="c_'+k+'">'+l+'</label><textarea id="c_'+k+'" onchange="cd(\''+k+'\',this.value)">'+esc((S.card||{})[k])+'</textarea>';
+const MO=['😫','😕','😐','🙂','😄'],CH=['سردرد','سرگیجه','تپش قلب','استرس','خواب بد'],SE=['🌅','☕','🌇','🌙'];
+const WHY=['درد یا ناراحتی','استرس','بعد از فعالیت','فقط خواستم ببینم'];
+const TT={day:'دفترچه فشار خون',chart:'نمودارها',jr:'یادداشت روزانه',calm:'آرامش من',life:'زندگی روزمره',card:'کارت پزشکی',rep:'گزارش برای پزشک',bak:'تنظیمات'};
+const QS=['همین که امروز اینجا هستی، کافی است.','لازم نیست همه‌چیز را همین حالا حل کنی.','نفس بکش؛ این لحظه هم می‌گذرد.','مراقبت از خودت، خودخواهی نیست.','کارهایی را که کرده‌ای ببین، نه فقط آنچه مانده.','اجازه داری استراحت کنی.','یک قدم کوچک هم قدم است.','تو بیشتر از آنچه فکر می‌کنی توانا هستی.','دلت می‌خواهد گریه کنی؟ اشکال ندارد، سبک می‌شوی.','امروز را به اندازهٔ خودت برو، نه بیشتر.'];
+const GS=['۵ چیز را که می‌بینی در دلت نام ببر.','۴ چیز را که می‌توانی لمس کنی حس کن؛ مثلاً پارچهٔ لباست یا لیوان.','۳ صدا را که می‌شنوی گوش بده.','۲ بو را که حس می‌کنی پیدا کن.','۱ نفس عمیق بکش و طعم دهانت را حس کن.'];
+const CARE=['یک چای یا دمنوش، آرام و بی‌عجله','ده دقیقه هوای آزاد یا کنار پنجره','صحبت با یک آدم عزیز','کشش ملایم گردن و شانه‌ها','کاری که دوست دارم (کتاب، گل، آشپزی، موسیقی…)'];
+let qi=new Date().getDate()%QS.length,gi=-1;
+const tsOf=(d,t)=>new Date(d+'T'+(t||'12:00')).getTime();
+function rd(){const o=[];for(const k in S.recs){const r=S.recs[k],p=k.split('|');o.push({id:k,date:p[0],k:+p[1],ts:tsOf(p[0],r.t),s:r.s,di:r.d,h:r.h})}
+ for(const d in (S.ex||{}))S.ex[d].forEach((r,i)=>o.push({id:d+'|x'+i,date:d,k:-1,ts:tsOf(d,r.t),s:r.s,di:r.d,h:r.h}));return o}
+function ago(ms){const m=Math.round(ms/60000);return m<1?'همین الان':m<60?fa(m)+' دقیقه پیش':m<1440?fa(Math.round(m/60))+' ساعت پیش':fa(Math.round(m/1440))+' روز پیش'}
+function cmpLine(label,r,s,di,j){const ds=s-r.s,dd=di-r.d,same=Math.abs(ds)<5&&Math.abs(dd)<5,up=ds+dd>0;
+ const t=(x,n)=>Math.abs(x)<=2?n+' تقریباً برابر':n+' '+fa(Math.abs(x))+(x>0?' واحد بیشتر':' واحد کمتر');
+ return '<div class="an '+(same?'sm':up?'up':'dn')+'" style="--j:'+j+'"><b class="ar">'+(same?'≈':up?'↑':'↓')+'</b><div><b>'+label+'</b> ('+fa(r.s)+'/'+fa(r.d)+')<br>'+(same?'تقریباً مثل آن است.':(up?'بالاتر: ':'پایین‌تر: ')+t(ds,'بالا')+'، '+t(dd,'پایین'))+'</div></div>'}
+function analysis(id,date,ts,s,di,h,why){
+ const o=rd().filter(r=>r.id!==id),ln=[];let j=0;
+ const pv=o.filter(r=>r.ts<ts).sort((a,b)=>b.ts-a.ts)[0];
+ if(pv){ln.push(cmpLine('آخرین اندازه‌گیری، '+ago(ts-pv.ts)+(pv.k<0?' (اضافی)':''),{s:pv.s,d:pv.di},s,di,j++));
+  if(Math.abs(h-pv.h)>=12)ln.push('<div class="an sm" style="--j:'+(j++)+'"><b class="ar">♥</b><div>ضربان '+fa(h)+' است؛ '+fa(Math.abs(h-pv.h))+(h>pv.h?' بیشتر':' کمتر')+' از دفعهٔ قبل ('+fa(pv.h)+').</div></div>')}
+ const day=dt=>o.filter(r=>r.date===dt),A=a=>({s:avg(a,r=>r.s),d:avg(a,r=>r.di)});
+ const tl=day(date).filter(r=>r.ts<ts),yl=day(add(date,-1)),wl=[].concat(...Array.from({length:7},(_,i)=>day(add(date,-i-1))));
+ if(tl.length>=2)ln.push(cmpLine('میانگین همان روز تا این لحظه',A(tl),s,di,j++));
+ if(yl.length)ln.push(cmpLine('میانگین روز قبل',A(yl),s,di,j++));
+ if(wl.length>=4)ln.push(cmpLine('میانگین ۷ روز قبل',A(wl),s,di,j++));
+ if(!ln.length)ln.push('<div class="an sm" style="--j:0"><b class="ar">★</b><div>این اولین اندازه‌گیری برای مقایسه است. با ثبت‌های بعدی، تحلیل کامل‌تر می‌شود.</div></div>');
+ const lv=s>=180||di>=120?3:s>=140||di>=90?2:s>=130||di>=85?1:s<90||di<60?-1:0;
+ const HL={'-1':'🔵 پایین است','0':'🌿 عدد خوبی است','1':'🙂 کمی بالاتر از معمول','2':'⚠️ بالاست','3':'🔴 خیلی بالاست'};
+ const AD={'-1':'آرام بنشین یا دراز بکش، کمی آب بخور و از جا آهسته بلند شو. اگر سرگیجه یا ضعف داری، به پزشک خبر بده.','0':'همین‌طور آرام ادامه بده و آب کافی بخور.','1':'چند دقیقه بنشین و آرام نفس بکش. اگر خواستی، بعد از ۵ دقیقه دوباره اندازه بگیر.','2':'۵ دقیقه روی صندلی بنشین، پشتت صاف و پاها روی زمین، و چند نفس آرام بکش. بعد دوباره اندازه بگیر. اگر باز هم بالا بود، یا درد، تپش یا سرگیجه داشتی، به پزشک خبر بده.','3':'یک دقیقه بنشین و آرام نفس بکش و دوباره اندازه بگیر. اگر باز هم بالا بود، فوراً کمک پزشکی بگیر. با درد قفسهٔ سینه، تنگی نفس، ضعف یا بی‌حسی، اختلال دید یا گفتار، همین الان با اورژانس (۱۱۵) تماس بگیر.'};
+ let adv=AD[lv];
+ if(why==='درد یا ناراحتی'&&lv<=1)adv+=' چون ناراحتی داشتی: اگر ادامه پیدا کرد، حتماً به پزشک خبر بده.';
+ const c=S.card||{};
+ let h2='<div class="hl">'+HL[lv]+'</div>'+ln.join('')+'<div class="msg '+(lv>=3?'bad':lv>=1||lv<0?'warn':'ok')+'">'+adv+'</div>';
+ if(lv>=2&&c.plan)h2+='<div class="msg ok"><b>📋 برنامهٔ پزشک برای این حالت:</b><br>'+esc(c.plan)+'</div>';
+ if(lv>=2)h2+='<small>هیچ دارو یا مکملی را بدون نظر پزشک شروع نکن.</small>';
+ if(lv>=1||lv<0)h2+='<button class="btn alt" onclick="w=null;tab=\'calm\';render()">🌬️ تنفس آرام</button>'+callBtns();
+ return {html:h2,lv:lv};
+}
+function callBtns(){const c=S.card||{},a=dg(c.dtel||''),b=dg(c.ctel||'');return (a?'<a class="btn alt" style="text-decoration:none;text-align:center" href="tel:'+a+'">📞 تماس با '+esc(c.doc||'پزشک')+'</a>':'')+(b?'<a class="btn alt" style="text-decoration:none;text-align:center" href="tel:'+b+'">📞 تماس با '+esc(c.cname||'خانواده')+'</a>':'')}
+function rowsHTML(){let h='';const dot=(s,d)=>'<i class="dot" style="background:'+CAT[cat({s:s,d:d})]+'"></i>';
+ for(let k=0;k<4;k++){const r=S.recs[sel+'|'+k];h+='<button class="rowb'+(r?' ok':'')+'" onclick="openSlot('+k+')"><span><i class="ic">'+SE[k]+'</i>'+SL[k]+'</span><span>'+(r?dot(r.s,r.d)+fa(r.s)+'/'+fa(r.d)+' · ضربان '+fa(r.h):'ثبت نشده')+'</span></button>'}
+ ((S.ex||{})[sel]||[]).forEach((r,i)=>h+='<button class="rowb ex" onclick="openEx('+i+')"><span><i class="ic">🩺</i>اضافی · '+fa(r.t)+(r.w?' · '+esc(r.w):'')+'</span><span>'+dot(r.s,r.d)+fa(r.s)+'/'+fa(r.d)+' · ضربان '+fa(r.h)+'</span></button>');
+ return h}
+function startW(){const k=nextSlot(sel);w=k==null?{step:'val',k:-1,why:''}:{step:'slot',k};render()}
+const openEx=i=>{w={step:'val',k:-1,ei:i,why:null};render()};
+const setX=()=>{w.k=-1;w.why='';w.step='val';render()};
+function setWhy(b,x){w.why=x;b.parentNode.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e===b))}
+function hearts(){let h='';for(let i=0;i<10;i++)h+='<span class="fl" style="left:'+(i*9+4)+'%;animation-delay:'+(i*160)+'ms">'+(i%2?'💚':'💙')+'</span>';return h}
+function wiz(){
+ const k=w.k,T=TD(),ex=k<0,r=ex?(w.ei!=null?((S.ex||{})[sel]||[])[w.ei]:null):S.recs[sel+'|'+k];
+ if(w.step==='slot'){const o=free(sel).filter(x=>x!==k);
+  return '<div class="card"><h2>'+dl(sel)+'؛ این اندازه‌گیری مربوط به کدام است؟</h2><div class="sl">'+SE[k]+' '+SL[k]+'</div><button class="btn" onclick="setStep(\'val\')">بله، همین نوبت است</button>'+(o.length?'<p style="margin:16px 0 0">نوبت دیگری است؟</p>'+o.map(x=>'<button class="btn alt" onclick="setK('+x+')">'+SE[x]+' '+SL[x]+'</button>').join(''):'')+'<p style="margin:16px 0 0">یا:</p><button class="btn alt" onclick="setX()">🩺 اندازهٔ اضافی (مثلاً حال خوبی ندارم)</button><button class="btn ghost" onclick="cancel()">انصراف</button></div>'}
+ if(w.step==='val'){const t=r?r.t:(sel===T?nowT():(ex?'12:00':DT[k])),why=w.why!=null?w.why:(r&&r.w)||'';
+  return '<div class="card"><h2>'+(ex?'🩺 اندازهٔ اضافی':SE[k]+' '+SL[k])+' · '+dl(sel)+'</h2>'
+  +(ex?'<div class="ex" style="margin-bottom:0">این عدد جدا از ۴ نوبت روزانه ثبت می‌شود. دلیل (اختیاری):</div><div class="chips">'+WHY.map(x=>'<button class="'+(why===x?'on':'')+'" onclick="setWhy(this,\''+x+'\')">'+x+'</button>').join('')+'</div>':'')
+  +fld('ws','فشار بالا (سیستولیک)','عدد بزرگ‌تر دستگاه؛ فشار خون هنگام تپش قلب.',r&&r.s,3,'wd')
+  +fld('wd','فشار پایین (دیاستولیک)','عدد کوچک‌تر دستگاه؛ فشار خون وقتی قلب بین دو تپش استراحت می‌کند.',r&&r.d,3,'wh')
+  +fld('wh','ضربان قلب','تعداد تپش قلب در یک دقیقه؛ معمولاً پایین صفحهٔ دستگاه.',r&&r.h)
+  +'<label for="wt">ساعت اندازه‌گیری</label><input id="wt" type="time" value="'+t+'">'
+  +'<button class="btn" onclick="wsave()">ذخیره</button>'+(r?'<button class="btn alt" onclick="wdel()">حذف این ثبت</button>':'')+'<button class="btn ghost" onclick="cancel()">برگشت</button></div>'}
+ const r2=w.r,a=w.an;
+ return '<div class="card" style="text-align:center;position:relative;overflow:hidden">'+(a.lv===0?hearts():'')+'<svg class="ok2" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27l8 8 15-17" pathLength="1"/></svg><h2 style="margin-top:6px">ثبت شد، دستت درد نکند</h2><div>'+(k<0?'اندازهٔ اضافی':SL[k])+'</div><div class="sl" style="font-size:2.3rem">'+fa(r2.s)+' / '+fa(r2.d)+'</div><div>ضربان '+fa(r2.h)+'</div></div>'
+ +'<div class="card"><h3>📊 تحلیل این اندازه‌گیری</h3>'+a.html+'</div><button class="btn" onclick="cancel()">تمام</button>';
+}
+function wsave(){
+ const s=+$('#ws').value,d=+$('#wd').value,h=+$('#wh').value,t=$('#wt').value||nowT();
+ if(!(s>=70&&s<=260&&d>=40&&d<=160&&h>=30&&h<=200)||s<=d){toast('عددها را دوباره بررسی کنید');return}
+ let id,why='';
+ if(w.k<0){S.ex=S.ex||{};const a=S.ex[sel]=S.ex[sel]||[],old=w.ei!=null?a[w.ei]:null;why=w.why!=null?w.why:(old&&old.w)||'';const rec={s,d,h,t,w:why};
+  if(old){a[w.ei]=rec;id=sel+'|x'+w.ei}else{a.push(rec);id=sel+'|x'+(a.length-1)}}
+ else{S.recs[sel+'|'+w.k]={s,d,h,t};id=sel+'|'+w.k}
+ save();w.an=analysis(id,sel,tsOf(sel,t),s,d,h,why);w.step='done';w.r={s,d,h};render();window.scrollTo(0,0);
+}
+function wdel(){twice('del','برای حذف، دوباره بزنید',()=>{if(w.k<0)S.ex[sel].splice(w.ei,1);else delete S.recs[sel+'|'+w.k];save();w=null;render()})}
+function exList(ds){const o=[];ds.forEach(d=>((S.ex||{})[d]||[]).forEach(r=>o.push(Object.assign({date:d},r))));return o}
+function exRep(ds){const o=exList(ds);if(!o.length)return '';return '<h3 style="margin:14px 0 6px">اندازه‌گیری‌های اضافی</h3><div class="scroll"><table><tr><th>روز</th><th>ساعت</th><th>فشار</th><th>ضربان</th><th>دلیل</th></tr>'+o.map(r=>'<tr><td>'+F({day:'numeric',month:'short'}).format(D(r.date))+'</td><td>'+fa(r.t)+'</td><td><b>'+fa(r.s)+'/'+fa(r.d)+'</b></td><td>'+fa(r.h)+'</td><td>'+esc(r.w||'—')+'</td></tr>').join('')+'</table></div>'}
+function exTxt(ds){const o=exList(ds);return o.length?'\nاندازه‌گیری‌های اضافی:\n'+o.map(r=>'  '+F({day:'numeric',month:'long'}).format(D(r.date))+' ساعت '+fa(r.t)+': '+fa(r.s)+'/'+fa(r.d)+'، ضربان '+fa(r.h)+(r.w?'، '+r.w:'')).join('\n')+'\n':''}
+function jset(k,v){S[k]=S[k]||{};S[k][sel]=v.trim();save()}
+function gset(i,v){S.gr=S.gr||{};const a=S.gr[sel]||['','',''];a[i]=v.trim();S.gr[sel]=a;save()}
+function menu(o){$('#nv').classList.toggle('open',!!o);$('#ov').style.display=o?'block':'none'}
+const dsw=()=>'<div class="rg noprint"><button class="'+(sel===TD()?'on':'')+'" onclick="pick(TD())">امروز</button><button class="'+(sel===add(TD(),-1)?'on':'')+'" onclick="pick(add(TD(),-1))">دیروز</button></div>';
+function jrPanel(){
+ const e=(S.life||{})[sel]||{},g=(S.gr||{})[sel]||['','',''];
+ let h=dsw()+'<div class="card"><h3>حالت چطور است؟ ('+dl(sel)+')</h3><div class="mood">'+MO.map((x,i)=>'<button class="'+(e.m===i+1?'on':'')+'" onclick="ls(\'m\','+(i+1)+')" aria-label="حال '+fa(i+1)+' از ۵">'+x+'</button>').join('')+'</div></div>';
+ h+='<div class="card"><h3>✍️ یادداشت روزانه</h3><textarea style="min-height:140px" placeholder="هر چه دلت می‌خواهد بنویس…" oninput="jset(\'jr\',this.value)">'+esc((S.jr||{})[sel])+'</textarea><small>فقط روی همین گوشی می‌ماند.</small></div>';
+ h+='<div class="card"><h3>🌼 سه چیز خوب امروز</h3>'+[0,1,2].map(i=>'<input type="text" style="text-align:right;font-size:1.05rem;margin:4px 0" placeholder="'+fa(i+1)+'." value="'+esc(g[i])+'" oninput="gset('+i+',this.value)">').join('')+'</div>';
+ h+='<div class="card"><h3>علائم و احساس بدن</h3><div class="chips">'+CH.map(c=>'<button onclick="addc(\''+c+'\')">'+c+'</button>').join('')+'</div><textarea id="nt">'+esc(S.notes[sel])+'</textarea><button class="btn alt" onclick="svn()">ذخیرهٔ علائم</button><small>این قسمت در گزارش پزشک هم می‌آید.</small></div>';
+ const ks=Object.keys(S.jr||{}).filter(d=>d!==sel&&S.jr[d]).sort().reverse().slice(0,6);
+ if(ks.length)h+='<div class="card"><h3>یادداشت‌های قبلی</h3>'+ks.map(d=>'<details><summary>'+dl(d)+'</summary><p style="margin:6px 0;white-space:pre-wrap">'+esc(S.jr[d])+'</p></details>').join('')+'</div>';
+ return h;
+}
+function nq(){qi=(qi+1)%QS.length;const e=$('#qt');e.textContent=QS[qi];e.style.animation='none';e.offsetHeight;e.style.animation=''}
+function ng(){gi=(gi+1)%6;const e=$('#gt');e.textContent=gi<5?GS[gi]:'آفرین. حالا چند نفس آرام دیگر بکش. 💙';$('#gb').textContent=gi<5?'بعدی':'از اول';e.style.animation='none';e.offsetHeight;e.style.animation='fade .8s'}
+function rel(){const t=$('#wr');if(!t.value.trim())return;t.classList.add('away');setTimeout(()=>{t.value='';t.classList.remove('away');toast('رها شد. سبک‌تر شدی 🎈')},1400)}
+function cc(i){S.care=S.care||{};const a=S.care[TD()]=S.care[TD()]||[],j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i);save();render()}
+function calmPanel(){
+ gi=-1;const dn=(S.care||{})[TD()]||[];
+ let h='<div class="card" style="text-align:center"><h3>🌬️ تنفس آرام</h3><div class="bz" id="bz"><span id="bzt">آماده</span></div><small>۴ ثانیه دم، ۲ ثانیه نگه‌داشتن، ۸ ثانیه بازدم؛ حدود ۴ دور.</small><button class="btn alt" id="bzb" onclick="bz()">شروع</button></div>';
+ h+='<div class="card q"><div id="qt">'+QS[qi]+'</div><button class="btn alt" onclick="nq()">یک جملهٔ دیگر</button></div>';
+ h+='<div class="card" style="text-align:center"><h3>🌿 تمرین «اینجا و اکنون»</h3><div class="gt" id="gt">وقتی ذهن شلوغ است، حواست را به همین لحظه برگردان.</div><button class="btn alt" id="gb" onclick="ng()">شروع</button></div>';
+ h+='<div class="card"><h3>🎈 ذهنم را خالی کنم</h3><textarea id="wr" placeholder="چه چیزی ذهنت را مشغول کرده؟ اینجا بنویس و رهایش کن."></textarea><button class="btn alt" onclick="rel()">رها کن</button><small>این متن ذخیره نمی‌شود.</small></div>';
+ h+='<div class="card"><h3>🌸 وقت برای خودم (امروز)</h3><small>'+fa(dn.length)+' از '+fa(CARE.length)+'</small>'+CARE.map((t,i)=>'<button class="rowb'+(dn.includes(i)?' ok':'')+'" onclick="cc('+i+')"><span>'+t+'</span><span>'+(dn.includes(i)?'✓':'○')+'</span></button>').join('')+'</div>';
+ return h}
 function lifePanel(){
- const e=(S.life||{})[sel]||{},c=S.card||{},mo=['😫','😕','😐','🙂','😄'];
- let h='<div class="card"><h3>🚨 کمک فوری</h3>'+sosBar()+'<small>درد قفسهٔ سینه، تنگی نفس، ضعف یا بی‌حسی، اختلال دید یا گفتار: همین حالا ۱۱۵.</small></div>';
- h+='<div class="card" style="text-align:center"><h3>🌬️ تنفس آرام</h3><div class="bz" id="bz"><span id="bzt">آماده</span></div><small>۴ ثانیه دم، ۲ ثانیه نگه‌داشتن، ۸ ثانیه بازدم؛ حدود ۴ دور.</small><button class="btn alt" id="bzb" onclick="bz()">شروع</button></div>';
- h+='<div class="card"><h3>حالت چطور است؟ ('+dl(sel)+')</h3><div class="mood">'+mo.map((x,i)=>'<button class="'+(e.m===i+1?'on':'')+'" onclick="ls(\'m\','+(i+1)+')" aria-label="حال '+fa(i+1)+' از ۵">'+x+'</button>').join('')+'</div></div>';
- h+=ct('لیوان آب','w',e.w,'لیوان',1,12)+ct('پیاده‌روی','walk',e.walk,'دقیقه',5,180)+ct('خواب شب قبل','sleep',e.sleep,'ساعت',1,14);
+ const e=(S.life||{})[sel]||{};
+ let h=dsw()+ct('لیوان آب','w',e.w,'لیوان',1,12)+ct('پیاده‌روی','walk',e.walk,'دقیقه',5,180)+ct('خواب شب قبل','sleep',e.sleep,'ساعت',1,14);
  const ds=Array.from({length:7},(_,i)=>add(TD(),i-6)),vs=ds.map(d=>((S.life||{})[d]||{}).walk||0),mx=Math.max(30,...vs);let g='';
  ds.forEach((d,i)=>{const x=20+i*44,hh=vs[i]/mx*80;g+='<rect class="gr" x="'+x+'" y="'+(100-hh)+'" width="30" height="'+Math.max(hh,2)+'" rx="8" fill="var(--ok)" style="animation-delay:'+(i*80)+'ms"/><text class="vl" x="'+(x+15)+'" y="'+(94-hh)+'" text-anchor="middle">'+(vs[i]?fa(vs[i]):'')+'</text><text class="ax" x="'+(x+15)+'" y="116" text-anchor="middle">'+F({day:'numeric'}).format(D(d))+'</text>'});
  h+='<div class="card"><h3>پیاده‌روی ۷ روز اخیر (دقیقه)</h3><svg class="ch" viewBox="0 0 340 124">'+g+'</svg></div>';
  h+='<div class="card"><h3>نکته‌های اندازه‌گیری و زندگی روزمره</h3><ul class="tips"><li>قبل از اندازه‌گیری ۵ دقیقه بنشینید، پشت صاف و پا روی زمین.</li><li>نیم ساعت قبل، قهوه، چای، سیگار و ورزش سنگین نداشته باشید.</li><li>آب کافی، خواب منظم و کمی پیاده‌روی به آرامش کمک می‌کند.</li><li>هر تغییر در غذا، نمک یا دارو را با پزشک هماهنگ کنید.</li></ul></div>';
- h+='<div class="card"><h3>🪪 کارت پزشکی</h3><small>فقط روی همین گوشی می‌ماند.</small>'+inp('doc','نام پزشک')+inp('dtel','تلفن پزشک',1)+inp('cname','تماس اضطراری (مثلاً نام فرزند)')+inp('ctel','شمارهٔ تماس اضطراری',1)+tax('meds','داروها و مکمل‌ها')+tax('alg','حساسیت‌ها')+(dg(c.dtel||'')?'<a class="btn alt" style="text-decoration:none;text-align:center" href="tel:'+dg(c.dtel)+'">📞 تماس با '+esc(c.doc||'پزشک')+'</a>':'')+'</div>';
- return h;
-}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab!=='day')w=null;render();window.scrollTo(0,0)});
+ return h}
+function cardPanel(){
+ const c=S.card||{};
+ return '<div class="card"><h3>🪪 کارت پزشکی</h3><small>فقط روی همین گوشی می‌ماند.</small>'+inp('doc','نام پزشک')+inp('dtel','تلفن پزشک',1)+inp('cname','تماس خانواده (مثلاً نام فرزند)')+inp('ctel','شمارهٔ تماس خانواده',1)+tax('meds','داروها و مکمل‌ها')+tax('alg','حساسیت‌ها')+'</div>'
+ +'<div class="card"><h3>📋 برنامهٔ پزشک برای وقتی فشار بالا شد</h3><div class="ex">هر چه پزشک گفته (مثلاً از چه عددی تماس بگیرم، چه کار کنم) اینجا بنویس. بعد از هر فشار بالا، همین متن به تو نشان داده می‌شود.</div><textarea id="c_plan" onchange="cd(\'plan\',this.value)">'+esc(c.plan)+'</textarea></div>'
+ +'<div class="card"><h3>❓ سؤال‌هایی که از پزشک بپرسم</h3><ul class="tips"><li>اگر فشار بالا شد، از چه عددی به بعد زنگ بزنم؟</li><li>برای وقت‌های بالا بودن فشار، من چه کاری انجام بدهم؟ آیا داروی مخصوصی لازم است؟</li><li>خوردن سیر یا مکمل‌ها اشکالی ندارد؟</li><li>چه علائمی یعنی باید فوری بروم اورژانس؟</li></ul></div>'+callBtns()}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;menu(0);if(tab!=='day')w=null;render();window.scrollTo(0,0)});
 function tick(){const t=TD();if(t!==lastT){lastT=t;sel=null;off=0;if(w&&w.step!=='val')w=null;render()}}
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 render();
